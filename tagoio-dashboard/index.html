@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Controle Real-Time | Fluxo de Pessoas</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS Estilos Customizados -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-glow">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <div class="logo-icon">
+                    <i data-lucide="activity"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>FlowMonitor</h1>
+                    <span>Monitoramento de Fluxo IoT</span>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <div class="status-indicator">
+                    <span class="status-dot online"></span>
+                    <span class="status-text" id="api-status">Conectado ao TagoIO</span>
+                </div>
+                <div class="update-countdown">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="timer-bar"></div>
+                    </div>
+                    <span class="countdown-text">Atualiza em <strong id="timer-seconds">5s</strong></span>
+                </div>
+                <button class="btn-refresh" id="btn-refresh" title="Atualizar dados agora">
+                    <i data-lucide="refresh-cw" id="refresh-icon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-content">
+            <!-- Cards Grid -->
+            <div class="cards-grid">
+                <!-- Card: Pessoas Atuais -->
+                <div class="card card-primary" id="card-pessoas_atuais">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <div class="card-icon icon-primary">
+                                <i data-lucide="users"></i>
+                            </div>
+                            <h3>Pessoas Atuais</h3>
+                        </div>
+                        <div class="card-badge badge-primary" id="badge-pessoas_atuais">
+                            <i data-lucide="trending-up" class="trend-icon"></i>
+                            <span class="trend-val" id="trend-pessoas_atuais">Estável</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="value-container">
+                            <span class="value" id="val-pessoas_atuais">--</span>
+                            <span class="unit">pessoas</span>
+                        </div>
+                        
+                        <!-- Sparkline chart -->
+                        <div class="chart-container">
+                            <div id="chart-pessoas_atuais" class="sparkline-chart"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <span class="timestamp" id="time-pessoas_atuais">Sem dados</span>
+                    </div>
+                </div>
+
+                <!-- Card: Total Entradas -->
+                <div class="card card-success" id="card-total_entradas">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <div class="card-icon icon-success">
+                                <i data-lucide="log-in"></i>
+                            </div>
+                            <h3>Total de Entradas</h3>
+                        </div>
+                        <div class="card-badge badge-success" id="badge-total_entradas">
+                            <i data-lucide="arrow-up" class="trend-icon"></i>
+                            <span class="trend-val" id="trend-total_entradas">Estável</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="value-container">
+                            <span class="value" id="val-total_entradas">--</span>
+                            <span class="unit">entradas</span>
+                        </div>
+                        
+                        <!-- Sparkline chart -->
+                        <div class="chart-container">
+                            <div id="chart-total_entradas" class="sparkline-chart"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <span class="timestamp" id="time-total_entradas">Sem dados</span>
+                    </div>
+                </div>
+
+                <!-- Card: Total Saídas -->
+                <div class="card card-warning" id="card-total_saidas">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <div class="card-icon icon-warning">
+                                <i data-lucide="log-out"></i>
+                            </div>
+                            <h3>Total de Saídas</h3>
+                        </div>
+                        <div class="card-badge badge-warning" id="badge-total_saidas">
+                            <i data-lucide="arrow-down" class="trend-icon"></i>
+                            <span class="trend-val" id="trend-total_saidas">Estável</span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="value-container">
+                            <span class="value" id="val-total_saidas">--</span>
+                            <span class="unit">saídas</span>
+                        </div>
+                        
+                        <!-- Sparkline chart -->
+                        <div class="chart-container">
+                            <div id="chart-total_saidas" class="sparkline-chart"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <span class="timestamp" id="time-total_saidas">Sem dados</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Global Info Panel -->
+            <div class="info-panel">
+                <div class="info-item">
+                    <i data-lucide="clock" class="info-icon"></i>
+                    <div>
+                        <h4>Taxa de Atualização</h4>
+                        <p>A cada 5 segundos via REST API</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i data-lucide="shield" class="info-icon"></i>
+                    <div>
+                        <h4>Conexão Segura</h4>
+                        <p>Autenticação TagoIO SSL ativa</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i data-lucide="database" class="info-icon"></i>
+                    <div>
+                        <h4>ID do Device</h4>
+                        <p id="device-token-display">Token: ee78d4...5b21</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>FlowMonitor &copy; 2026. Desenvolvido por TrackSense.</p>
+        </footer>
+    </div>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- ApexCharts CDN para mini gráficos de alta performance -->
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <!-- JS Aplicação -->
+    <script src="app.js"></script>
+</body>
+</html>
